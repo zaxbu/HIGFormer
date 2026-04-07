@@ -246,6 +246,9 @@ data/dataset/
 
 ### Preprocessed Artifacts
 
+> [!TIP]
+> Pre-built preprocessed artifacts are available for direct download from [Google Drive](https://drive.google.com/drive/folders/1Dw2hwpNLbQ8WTG4j7Ht5zbcJ6LrBdT9j?usp=sharing). Place the downloaded files into the corresponding `data/` subdirectories to skip the preprocessing step.
+
 The preprocessing pipeline transforms raw data into model-ready formats, saved under `data/processed_data/` and `data/graph_save/`:
 
 | File | Description |
