@@ -1,0 +1,63 @@
+# top
+global_env:
+  seed: 22
+  DATA_ROOT: data
+  OUTPUT_ROOT: outputs
+  dataloader: dataloader
+  processed_data_root: processed_data
+  graphsave_root: graph_save
+  dataset_root: dataset 
+  model_save_root: model_ckpt
+  eval_save_root: cm_res
+  train_log_root: train_logs
+  val_log_root: val_logs
+  exp_name: oc+moe+wrsmse
+  tokenized_graph: True
+  local_embed_path: pembed_local_32_<TIMESTAMP>.pickle   # Update with your timestamp from Step 1
+  global_embed_path: pembed_global_32_<TIMESTAMP>.pickle  # Update with your timestamp from Step 2
+# dataset 
+dataset: 
+  total_num_teams: 
+  total_num_coaches:
+  total_num_players:
+  total_num_roles:
+# dataloader
+dataloader:
+  split_type: wtimenation
+  batch_size: 8
+  max_seq_len: 10
+  augment_swap: true  # home/away swap augmentation (doubles training data)
+# trainer
+trainer:
+  device: cuda
+  num_epochs: 50
+  lr: 0.001
+  weight_decay: 0.0005
+  loss_type: mse
+  label_smoothing: 0.1  # only applies to CE loss
+  scheduler: cosine  # cosine | plateau | none
+  min_lr: 0.00001
+  alpha:
+    - 0.2
+    - 0.2
+    - 0.2
+  gamma: 3.0
+# model
+model:
+  model_type: pt
+  value_head: oc
+  role_embdim: 8
+  p_stats_embdim: 16
+  player_embdim: 32
+  pt_embdim: 32
+  team_embdim: 32
+  coach_embdim: 32
+  graph_embdim: 32
+  hidden_dim: 64
+  player_use: 23
+  num_blocks: 1
+  num_heads: 4
+  attn_drop: 0.3
+  dropout: 0.5
+
+

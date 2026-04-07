@@ -1,0 +1,15 @@
+root: data
+graph_dir: graph_save
+df_dir:  processed_data
+log_dir: outputs/pre_logs
+model_dir: outputs/pre_ckpt
+val_logs: outputs/val_logs
+device: cuda
+batch_size: 8
+lr: 0.001
+loss_type: mse
+num_epoch: 50
+num_class: 3
+num_layers: 4
+hidden_dim: 32
+dropout: 0.3

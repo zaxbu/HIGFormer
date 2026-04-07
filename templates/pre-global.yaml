@@ -1,0 +1,26 @@
+# tokengt model
+root: data
+graph_dir: graph_save
+df_dir:  processed_data
+log_dir: outputs/pre_logs
+model_dir: outputs/pre_ckpt
+val_logs: outputs/val_logs
+device: cuda
+batch_size: 8
+lr: 0.001
+loss_type: ce
+num_epoch: 50
+n_layers: 3
+dim_hidden: 32
+dim_qk: 128
+dim_v: 128
+dim_ff: 128
+n_heads: 8
+last_layer_n_heads: 4
+conv_type: global #['global', 'local', 'full']
+input_dropout_rate: 0.1
+dropout_rate: 0.1
+lap_node_id: True
+lap_node_id_dim: 128
+type_id: True
+num_class: 3
